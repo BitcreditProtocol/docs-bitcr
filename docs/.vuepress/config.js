@@ -2,6 +2,7 @@ import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress/cli'
 import { viteBundler } from '@vuepress/bundler-vite'
 import { searchPlugin } from '@vuepress/plugin-search'
+import { markdownChartPlugin } from '@vuepress/plugin-markdown-chart'
 
 // @vuepress/plugin-search 2.0.0-rc.131 escapes query text for a RegExp built with the u
 // flag, and escapes a hyphen as \-, which is a SyntaxError under that flag. Any query with
@@ -75,6 +76,7 @@ export default defineUserConfig({
                 '/e-bill/concepts/bill-states.md',
                 '/e-bill/concepts/general-conditions.md',
                 '/e-bill/concepts/validation.md',
+                '/e-bill/concepts/propagation.md',
               ],
             },
             {
@@ -164,6 +166,9 @@ export default defineUserConfig({
           placeholder: 'Search',
         },
       },
+    }),
+    markdownChartPlugin({
+      mermaid: true,
     }),
   ],
 
